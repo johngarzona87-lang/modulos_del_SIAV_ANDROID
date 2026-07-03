@@ -4,10 +4,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -20,28 +20,32 @@ class MainActivity : ComponentActivity() {
         setContent {
             GA8AA2EV01MIPRIMERPROYECTOANDROIDTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                    Box(modifier = Modifier.padding(innerPadding)) {
+                        // Aquí llamamos al módulo de productos que ya existirá en SiavScreens
+                        InventarioProductosScreen()
+                    }
                 }
             }
         }
     }
 }
 
+// ==========================================
+// VISTAS PREVIAS PARA EL PANEL DE DISEÑO
+// ==========================================
+
+@Preview(showBackground = true, name = "Vista Previa - Inventario Productos")
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
+fun ProductosPreview() {
+    GA8AA2EV01MIPRIMERPROYECTOANDROIDTheme {
+        InventarioProductosScreen()
+    }
 }
 
-@Preview(showBackground = true)
+@Preview(showBackground = true, name = "Vista Previa - Gestión Usuarios")
 @Composable
-fun GreetingPreview() {
+fun UsuariosPreview() {
     GA8AA2EV01MIPRIMERPROYECTOANDROIDTheme {
-        Greeting("Android")
+        GestionUsuariosScreen()
     }
 }
